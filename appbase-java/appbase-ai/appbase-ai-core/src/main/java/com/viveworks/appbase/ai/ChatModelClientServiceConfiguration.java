@@ -17,26 +17,24 @@
  * limitations under the License.
  */
 
-package com.viveworks.appbase.ai.budget;
+package com.viveworks.appbase.ai;
 
-import com.viveworks.appbase.ai.ChatRequest;
+import com.viveworks.appbase.client.core.AppbaseClientServiceConfiguration;
+
+import java.util.Set;
 
 /**
- * Estimates the units a {@link ChatRequest} will cost, strictly before any provider I/O. Pricing
- * and tokenization are provider-specific and deliberately left outside this provider-neutral
- * core; a leaf or governing layer supplies the real implementation.
+ * Default and keyed reactive model-deployment configuration.
  *
  * @author Navaneeth Mysore G
  * @since 2.0.0
  */
-@FunctionalInterface
-public interface BudgetEstimator {
+public interface ChatModelClientServiceConfiguration extends AppbaseClientServiceConfiguration {
+    DefaultChatModelClientIntegrationServiceConfiguration
+    getDefaultDefaultChatModelClientIntegrationServiceConfiguration();
 
-    /**
-     * Returns a non-negative pre-I/O estimate for {@code request}.
-     *
-     * @param request request about to be authorized
-     * @return non-negative estimated units
-     */
-    long estimateUnits(ChatRequest request);
+    Set<DefaultChatModelClientIntegrationServiceConfiguration>
+    getKeyedDefaultChatModelClientIntegrationServiceConfigurations();
+
+    ChatModelClientIntegrationServiceConfiguration configurationFor(String deploymentName);
 }

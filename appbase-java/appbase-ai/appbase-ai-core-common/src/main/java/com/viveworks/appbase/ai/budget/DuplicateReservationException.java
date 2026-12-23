@@ -19,23 +19,28 @@
 
 package com.viveworks.appbase.ai.budget;
 
+import java.io.Serial;
+
 /**
- * Identifies one independent budget bucket: a tenant/principal pair operating under a named
- * scope (for example, a product area or cost center). {@link BudgetLedger} tracks and enforces
- * one budget limit per distinct {@code BudgetScope}.
+ * A style-neutral reservation was requested for a {@link BudgetKey} whose prior reservation already
+ * reconciled. This is a genuine replay of an already-settled request identity, refused before
+ * any provider I/O rather than silently re-authorized.
  *
  * @author Navaneeth Mysore G
- * @param tenantId tenant identifier
- * @param principalId principal (caller/user/service) identifier within the tenant
- * @param scope named budget scope within the tenant/principal pairing
  * @since 2.0.0
  */
-public record BudgetScope(String tenantId, String principalId, String scope) {
+public final class DuplicateReservationException extends AbstractBudgetPolicyException {
 
-    /** Validates that every component is a bounded, non-blank identifier. */
-    public BudgetScope {
-        tenantId = BudgetIdentifiers.requireIdentifier(tenantId, "tenantId");
-        principalId = BudgetIdentifiers.requireIdentifier(principalId, "principalId");
-        scope = BudgetIdentifiers.requireIdentifier(scope, "scope");
+    @Serial
+    private static final long serialVersionUID = 1L;
+
+    /**
+     * Creates a duplicate-reservation refusal.
+     *
+     * @param key budget identity, already reconciled, the refusal applies to
+     */
+    public DuplicateReservationException(final BudgetKey key) {
+        super("request identity already reconciled; a settled reservation cannot be " +
+                "re-authorized", key);
     }
 }

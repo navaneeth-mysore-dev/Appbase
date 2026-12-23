@@ -17,30 +17,18 @@
  * limitations under the License.
  */
 
-package com.viveworks.appbase.ai.budget;
-
-import java.io.Serial;
+package com.viveworks.appbase.ai.blocking;
 
 /**
- * A reservation was requested for a {@link BudgetKey} whose prior reservation already
- * reconciled. This is a genuine replay of an already-settled request identity, refused before
- * any provider I/O rather than silently re-authorized.
+ * Owns one configured blocking provider connection and its neutral model leaf.
  *
  * @author Navaneeth Mysore G
  * @since 2.0.0
  */
-public final class DuplicateReservationException extends AbstractBudgetPolicyException {
+public interface BlockingChatModelClientIntegrationService extends AutoCloseable {
+    BlockingChatModel getClient();
 
-    @Serial
-    private static final long serialVersionUID = 1L;
+    BlockingChatModelClientIntegrationServiceConfiguration getConfiguration();
 
-    /**
-     * Creates a duplicate-reservation refusal.
-     *
-     * @param key budget identity, already reconciled, the refusal applies to
-     */
-    public DuplicateReservationException(final BudgetKey key) {
-        super("request identity already reconciled; a settled reservation cannot be " +
-                "re-authorized", key);
-    }
+    @Override void close();
 }

@@ -19,24 +19,23 @@
 
 package com.viveworks.appbase.ai.budget;
 
-import com.viveworks.appbase.ai.ChatValidationException;
-
 /**
- * Full identity for one budget reservation/reconciliation: a {@link BudgetScope} bucket plus the
- * caller-generated request identity being authorized within it.
+ * Identifies one style-neutral budget bucket: a tenant/principal pair operating under a named
+ * scope (for example, a product area or cost center). {@link BudgetLedger} tracks and enforces
+ * one budget limit per distinct {@code BudgetScope}.
  *
  * @author Navaneeth Mysore G
- * @param scope budget bucket this request is authorized against
- * @param requestId stable caller-generated request identity, reused verbatim from the chat request
+ * @param tenantId tenant identifier
+ * @param principalId principal (caller/user/service) identifier within the tenant
+ * @param scope named budget scope within the tenant/principal pairing
  * @since 2.0.0
  */
-public record BudgetKey(BudgetScope scope, String requestId) {
+public record BudgetScope(String tenantId, String principalId, String scope) {
 
-    /** Validates both components. */
-    public BudgetKey {
-        if (scope == null) {
-            throw new ChatValidationException("scope must not be null");
-        }
-        requestId = BudgetIdentifiers.requireIdentifier(requestId, "requestId");
+    /** Validates that every component is a bounded, non-blank identifier. */
+    public BudgetScope {
+        tenantId = BudgetIdentifiers.requireIdentifier(tenantId, "tenantId");
+        principalId = BudgetIdentifiers.requireIdentifier(principalId, "principalId");
+        scope = BudgetIdentifiers.requireIdentifier(scope, "scope");
     }
 }
