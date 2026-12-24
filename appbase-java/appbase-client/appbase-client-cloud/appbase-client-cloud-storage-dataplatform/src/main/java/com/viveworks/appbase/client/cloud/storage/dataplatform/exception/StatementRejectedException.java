@@ -16,11 +16,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.viveworks.appbase.client.cloud.storage.dataplatform.exception;
 
 import java.util.Optional;
 
-/** Fail-closed local statement rejection. @author Navaneeth Mysore G @author Claude @since 2.0.0 */
+/**
+ * Fail-closed local statement rejection.
+ *
+ * @author Navaneeth Mysore G
+ * @author Claude
+ * @since 2.0.0
+ */
 public final class StatementRejectedException extends DataPlatformException {
     public StatementRejectedException() { super(Code.STATEMENT_REJECTED, Optional.empty()); }
 }

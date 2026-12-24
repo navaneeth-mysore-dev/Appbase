@@ -16,11 +16,22 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.viveworks.appbase.client.cloud.storage.dataplatform.model;
 
 import java.util.Optional;
 
-/** Bounded page request with caller context. @author Navaneeth Mysore G @author Claude @since 2.0.0 */
+/**
+ * Bounded page request with caller context.
+ *
+ * @author Navaneeth Mysore G
+ * @author Claude
+ * @param pageSize maximum rows requested
+ * @param token optional opaque continuation token
+ * @param principalId caller principal identity
+ * @param configurationId data-platform configuration identity
+ * @since 2.0.0
+ */
 public record PageRequest(
         int pageSize,
         Optional<PageToken> token,

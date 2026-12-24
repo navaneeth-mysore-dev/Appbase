@@ -16,6 +16,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.viveworks.appbase.client.cloud.storage.dataplatform;
 
 import com.viveworks.appbase.client.cloud.storage.dataplatform.model.CancellationReceipt;
@@ -28,10 +29,16 @@ import com.viveworks.appbase.client.cloud.storage.dataplatform.model.QueryStatus
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-/** Explicit provider-neutral reactive read-only client. @author Navaneeth Mysore G @author Claude @since 2.0.0 */
+/**
+ * Explicit provider-neutral reactive read-only client.
+ *
+ * @author Navaneeth Mysore G
+ * @author Claude
+ * @since 2.0.0
+ */
 public interface DataPlatformClient {
-    Mono<QueryReceipt> submit(QueryRequest request);
-    Flux<DataPlatformRow> rows(QueryId queryId, PageRequest pageRequest);
-    Mono<QueryStatus> status(QueryId queryId);
-    Mono<CancellationReceipt> cancel(QueryId queryId);
+    Mono<QueryReceipt> submit(final QueryRequest request);
+    Flux<DataPlatformRow> rows(final QueryId queryId, final PageRequest pageRequest);
+    Mono<QueryStatus> status(final QueryId queryId);
+    Mono<CancellationReceipt> cancel(final QueryId queryId);
 }

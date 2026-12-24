@@ -16,9 +16,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.viveworks.appbase.client.cloud.storage.dataplatform.model;
 
-/** Remote cancellation request receipt; only the provider may report CANCELLED. @author Navaneeth Mysore G @author Claude @since 2.0.0 */
+/**
+ * Remote cancellation request receipt; only the provider may report CANCELLED.
+ *
+ * @author Navaneeth Mysore G
+ * @author Claude
+ * @param queryId provider-neutral query identity
+ * @param requestAccepted whether the provider accepted the cancellation request
+ * @param state current truthful lifecycle state
+ * @since 2.0.0
+ */
 public record CancellationReceipt(QueryId queryId, boolean requestAccepted, QueryState state) {
     public CancellationReceipt {
         if (queryId == null || state == null) { throw new IllegalArgumentException("queryId and state are required"); }

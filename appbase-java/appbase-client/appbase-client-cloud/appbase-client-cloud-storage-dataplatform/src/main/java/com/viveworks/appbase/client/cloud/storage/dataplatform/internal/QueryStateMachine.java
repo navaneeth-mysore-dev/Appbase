@@ -16,6 +16,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.viveworks.appbase.client.cloud.storage.dataplatform.internal;
 
 import com.viveworks.appbase.client.cloud.storage.dataplatform.model.QueryState;
@@ -24,7 +25,13 @@ import java.util.EnumSet;
 import java.util.Map;
 import java.util.Set;
 
-/** Thread-safe truthful state transition gate. @author Navaneeth Mysore G @author Claude @since 2.0.0 */
+/**
+ * Thread-safe truthful state transition gate.
+ *
+ * @author Navaneeth Mysore G
+ * @author Claude
+ * @since 2.0.0
+ */
 public final class QueryStateMachine {
     private static final Map<QueryState, Set<QueryState>> ALLOWED = Map.of(
             QueryState.QUEUED, EnumSet.of(QueryState.RUNNING, QueryState.CANCEL_REQUESTED,
@@ -49,6 +56,13 @@ public final class QueryStateMachine {
 
     public synchronized QueryState getState() { return state; }
 
+    /**
+     * Advances to a permitted truthful lifecycle state.
+     *
+     * @param next requested state
+     * @return the accepted state
+     * @throws IllegalStateException when the transition is not permitted
+     */
     public synchronized QueryState advance(final QueryState next) {
         if (next == null) { throw new IllegalArgumentException("next state is required"); }
         if (next == state) { return state; }

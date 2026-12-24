@@ -16,11 +16,20 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.viveworks.appbase.client.cloud.storage.dataplatform.model;
 
 import java.util.List;
 
-/** One immutable, ordered result row. @author Navaneeth Mysore G @author Claude @since 2.0.0 */
+/**
+ * One immutable, ordered result row.
+ *
+ * @author Navaneeth Mysore G
+ * @author Claude
+ * @param schema row schema
+ * @param values ordered row values
+ * @since 2.0.0
+ */
 public record DataPlatformRow(DataPlatformSchema schema, List<DataPlatformValue> values) {
     public DataPlatformRow {
         if (schema == null || values == null || values.stream().anyMatch(value -> value == null) ||

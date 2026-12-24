@@ -16,11 +16,21 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.viveworks.appbase.client.cloud.storage.dataplatform.model;
 
 import java.util.Optional;
 
-/** Sanitized remote status; provider messages are intentionally absent. @author Navaneeth Mysore G @author Claude @since 2.0.0 */
+/**
+ * Sanitized remote status; provider messages are intentionally absent.
+ *
+ * @author Navaneeth Mysore G
+ * @author Claude
+ * @param queryId provider-neutral query identity
+ * @param state current lifecycle state
+ * @param errorCode sanitized optional error code
+ * @since 2.0.0
+ */
 public record QueryStatus(QueryId queryId, QueryState state, Optional<String> errorCode) {
     public QueryStatus {
         if (queryId == null || state == null || errorCode == null ||

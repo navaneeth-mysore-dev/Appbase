@@ -16,9 +16,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.viveworks.appbase.client.cloud.storage.dataplatform.model;
 
-/** Provider-acknowledged submission receipt. @author Navaneeth Mysore G @author Claude @since 2.0.0 */
+/**
+ * Provider-acknowledged submission receipt.
+ *
+ * @author Navaneeth Mysore G
+ * @author Claude
+ * @param queryId provider-neutral query identity
+ * @param state acknowledged initial lifecycle state
+ * @since 2.0.0
+ */
 public record QueryReceipt(QueryId queryId, QueryState state) {
     public QueryReceipt {
         if (queryId == null || (state != QueryState.QUEUED && state != QueryState.RUNNING)) {

@@ -16,11 +16,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.viveworks.appbase.client.cloud.storage.dataplatform.classification;
 
 import com.viveworks.appbase.client.cloud.storage.dataplatform.exception.StatementRejectedException;
 
-/** Fail-closed, dependency-neutral read-only classifier. @author Navaneeth Mysore G @author Claude @since 2.0.0 */
+/**
+ * Fail-closed, dependency-neutral read-only classifier.
+ *
+ * @author Navaneeth Mysore G
+ * @author Claude
+ * @since 2.0.0
+ */
 public interface StatementClassifier {
-    StatementClassification classify(String sql) throws StatementRejectedException;
+    StatementClassification classify(final String sql) throws StatementRejectedException;
 }

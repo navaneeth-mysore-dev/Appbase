@@ -16,9 +16,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.viveworks.appbase.client.cloud.storage.dataplatform.classification;
 
-/** Successful local classification. @author Navaneeth Mysore G @author Claude @since 2.0.0 */
+/**
+ * Successful local classification.
+ *
+ * @author Navaneeth Mysore G
+ * @author Claude
+ * @since 2.0.0
+ */
 public enum StatementClassification {
     SELECT,
     WITH_SELECT

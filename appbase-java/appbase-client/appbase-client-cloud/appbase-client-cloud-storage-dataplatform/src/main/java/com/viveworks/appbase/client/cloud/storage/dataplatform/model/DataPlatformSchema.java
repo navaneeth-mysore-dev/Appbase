@@ -16,11 +16,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.viveworks.appbase.client.cloud.storage.dataplatform.model;
 
 import java.util.List;
 
-/** Ordered result schema. @author Navaneeth Mysore G @author Claude @since 2.0.0 */
+/**
+ * Ordered result schema.
+ *
+ * @author Navaneeth Mysore G
+ * @author Claude
+ * @param columns ordered column definitions
+ * @since 2.0.0
+ */
 public record DataPlatformSchema(List<DataPlatformColumn> columns) {
     public DataPlatformSchema {
         if (columns == null || columns.stream().anyMatch(column -> column == null)) {

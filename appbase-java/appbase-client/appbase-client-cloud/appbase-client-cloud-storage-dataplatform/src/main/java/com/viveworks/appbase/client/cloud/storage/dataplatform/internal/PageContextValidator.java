@@ -16,6 +16,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.viveworks.appbase.client.cloud.storage.dataplatform.internal;
 
 import com.viveworks.appbase.client.cloud.storage.dataplatform.exception.DataPlatformException;
@@ -25,10 +26,25 @@ import com.viveworks.appbase.client.cloud.storage.dataplatform.model.QueryId;
 
 import java.util.Optional;
 
-/** Enforces query/principal/configuration binding before provider pagination. @author Navaneeth Mysore G @author Claude @since 2.0.0 */
+/**
+ * Enforces query/principal/configuration binding before provider pagination.
+ *
+ * @author Navaneeth Mysore G
+ * @author Claude
+ * @since 2.0.0
+ */
 public final class PageContextValidator {
     private PageContextValidator() { }
 
+    /**
+     * Requires a continuation token to match its query and caller context.
+     *
+     * @param queryId expected query identity
+     * @param principalId expected principal identity
+     * @param configurationId expected configuration identity
+     * @param request page request to validate
+     * @throws DataPlatformException when any context field differs
+     */
     public static void requireValid(
             final QueryId queryId,
             final String principalId,

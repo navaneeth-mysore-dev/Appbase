@@ -16,14 +16,27 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.viveworks.appbase.client.cloud.storage.dataplatform.exception;
 
 import com.viveworks.appbase.client.cloud.storage.dataplatform.model.QueryId;
 
 import java.util.Optional;
 
-/** Sanitized typed failure; raw provider messages and values are never retained. @author Navaneeth Mysore G @author Claude @since 2.0.0 */
+/**
+ * Sanitized typed failure; raw provider messages and values are never retained.
+ *
+ * @author Navaneeth Mysore G
+ * @author Claude
+ * @since 2.0.0
+ */
 public class DataPlatformException extends RuntimeException {
+    /**
+     * Stable sanitized failure categories.
+     *
+     * @author Navaneeth Mysore G
+     * @since 2.0.0
+     */
     public enum Code {
         STATEMENT_REJECTED,
         PARAMETER_BINDING,

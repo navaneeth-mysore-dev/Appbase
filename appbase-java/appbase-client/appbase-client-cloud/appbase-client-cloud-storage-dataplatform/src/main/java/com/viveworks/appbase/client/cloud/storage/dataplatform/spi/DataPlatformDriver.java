@@ -16,6 +16,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.viveworks.appbase.client.cloud.storage.dataplatform.spi;
 
 import com.viveworks.appbase.client.cloud.storage.dataplatform.model.CancellationReceipt;
@@ -28,10 +29,16 @@ import com.viveworks.appbase.client.cloud.storage.dataplatform.model.QueryStatus
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-/** Provider-leaf seam; native SDK/JDBC types never cross it. @author Navaneeth Mysore G @author Claude @since 2.0.0 */
+/**
+ * Provider-leaf seam; native SDK/JDBC types never cross it.
+ *
+ * @author Navaneeth Mysore G
+ * @author Claude
+ * @since 2.0.0
+ */
 public interface DataPlatformDriver {
-    Mono<QueryReceipt> submit(QueryRequest request);
-    Flux<DataPlatformRow> rows(QueryId queryId, PageRequest pageRequest);
-    Mono<QueryStatus> status(QueryId queryId);
-    Mono<CancellationReceipt> cancel(QueryId queryId);
+    Mono<QueryReceipt> submit(final QueryRequest request);
+    Flux<DataPlatformRow> rows(final QueryId queryId, final PageRequest pageRequest);
+    Mono<QueryStatus> status(final QueryId queryId);
+    Mono<CancellationReceipt> cancel(final QueryId queryId);
 }

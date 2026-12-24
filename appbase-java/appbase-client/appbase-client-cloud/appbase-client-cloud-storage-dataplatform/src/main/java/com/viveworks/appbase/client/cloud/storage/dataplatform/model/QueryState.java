@@ -16,9 +16,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.viveworks.appbase.client.cloud.storage.dataplatform.model;
 
-/** Truthful provider-neutral query lifecycle. @author Navaneeth Mysore G @author Claude @since 2.0.0 */
+/**
+ * Truthful provider-neutral query lifecycle.
+ *
+ * @author Navaneeth Mysore G
+ * @author Claude
+ * @since 2.0.0
+ */
 public enum QueryState {
     QUEUED,
     RUNNING,

@@ -16,11 +16,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.viveworks.appbase.client.cloud.storage.dataplatform.telemetry;
 
-/** Allowlist-only telemetry sink. @author Navaneeth Mysore G @author Claude @since 2.0.0 */
+/**
+ * Allowlist-only telemetry sink.
+ *
+ * @author Navaneeth Mysore G
+ * @author Claude
+ * @since 2.0.0
+ */
 @FunctionalInterface
 public interface DataPlatformTelemetry {
     DataPlatformTelemetry NONE = event -> { };
-    void emit(DataPlatformTelemetryEvent event);
+    void emit(final DataPlatformTelemetryEvent event);
 }

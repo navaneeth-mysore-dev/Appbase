@@ -16,6 +16,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.viveworks.appbase.client.cloud.storage.dataplatform.telemetry;
 
 import com.viveworks.appbase.client.cloud.storage.dataplatform.model.QueryId;
@@ -23,7 +24,17 @@ import com.viveworks.appbase.client.cloud.storage.dataplatform.model.QueryState;
 
 import java.util.Optional;
 
-/** Structurally safe telemetry event; sensitive fields do not exist. @author Navaneeth Mysore G @author Claude @since 2.0.0 */
+/**
+ * Structurally safe telemetry event; sensitive fields do not exist.
+ *
+ * @author Navaneeth Mysore G
+ * @author Claude
+ * @param operation allowlisted operation name
+ * @param queryId optional provider-neutral query identity
+ * @param state optional lifecycle state
+ * @param errorCode optional sanitized error code
+ * @since 2.0.0
+ */
 public record DataPlatformTelemetryEvent(
         String operation,
         Optional<QueryId> queryId,

@@ -16,11 +16,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.viveworks.appbase.client.cloud.storage.dataplatform.exception;
 
 import java.util.Optional;
 
-/** Unsupported or lossy provider-value mapping. @author Navaneeth Mysore G @author Claude @since 2.0.0 */
+/**
+ * Unsupported or lossy provider-value mapping.
+ *
+ * @author Navaneeth Mysore G
+ * @author Claude
+ * @since 2.0.0
+ */
 public final class ValueMappingException extends DataPlatformException {
     public ValueMappingException() { super(Code.VALUE_MAPPING, Optional.empty()); }
 }

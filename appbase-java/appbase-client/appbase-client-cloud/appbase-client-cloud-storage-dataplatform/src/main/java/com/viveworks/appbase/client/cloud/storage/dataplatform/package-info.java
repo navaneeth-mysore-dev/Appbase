@@ -16,5 +16,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-/** Provider-neutral reactive read-only data-platform client. */
+
+/**
+ * Provider-neutral reactive read-only data-platform client.
+ *
+ * @author Navaneeth Mysore G
+ * @since 2.0.0
+ */
 package com.viveworks.appbase.client.cloud.storage.dataplatform;

@@ -16,9 +16,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.viveworks.appbase.client.cloud.storage.dataplatform.model;
 
-/** Provider-neutral result column. @author Navaneeth Mysore G @author Claude @since 2.0.0 */
+/**
+ * Provider-neutral result column.
+ *
+ * @author Navaneeth Mysore G
+ * @author Claude
+ * @param name column name
+ * @param typeName canonical type name
+ * @param nullable whether the column accepts null values
+ * @since 2.0.0
+ */
 public record DataPlatformColumn(String name, String typeName, boolean nullable) {
     public DataPlatformColumn {
         if (name == null || name.isBlank() || typeName == null || typeName.isBlank()) {

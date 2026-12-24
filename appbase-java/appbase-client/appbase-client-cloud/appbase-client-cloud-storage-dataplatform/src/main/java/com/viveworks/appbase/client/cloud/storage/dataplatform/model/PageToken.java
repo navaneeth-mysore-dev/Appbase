@@ -16,9 +16,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.viveworks.appbase.client.cloud.storage.dataplatform.model;
 
-/** Opaque continuation bound to query, principal, and configuration. @author Navaneeth Mysore G @author Claude @since 2.0.0 */
+/**
+ * Opaque continuation bound to query, principal, and configuration.
+ *
+ * @author Navaneeth Mysore G
+ * @author Claude
+ * @since 2.0.0
+ */
 public final class PageToken {
     private final String opaqueValue;
     private final QueryId queryId;

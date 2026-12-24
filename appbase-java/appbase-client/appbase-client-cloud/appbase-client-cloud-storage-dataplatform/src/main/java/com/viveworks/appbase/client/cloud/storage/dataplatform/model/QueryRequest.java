@@ -16,12 +16,24 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.viveworks.appbase.client.cloud.storage.dataplatform.model;
 
 import java.time.Duration;
 import java.util.Optional;
 
-/** Structured query submission; SQL and bindings remain separate. @author Navaneeth Mysore G @author Claude @since 2.0.0 */
+/**
+ * Structured query submission; SQL and bindings remain separate.
+ *
+ * @author Navaneeth Mysore G
+ * @author Claude
+ * @param sql read-only SQL text
+ * @param parameters structured named or positional bindings
+ * @param principalId caller principal identity
+ * @param configurationId data-platform configuration identity
+ * @param deadline optional execution deadline
+ * @since 2.0.0
+ */
 public record QueryRequest(
         String sql,
         QueryParameters parameters,
